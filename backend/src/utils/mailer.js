@@ -29,15 +29,63 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
-export async function sendOrderPdfEmail(order, downloadItems) {
-  const transporter = createTransporter();
-  if (!transporter) {
-    console.warn('[Mailer] SMTP_USER or SMTP_PASS not set. Skipping email.');
-    return { sent: false, error: 'SMTP_USER/SMTP_PASS not configured' };
+/**
+ * Send email via Vercel internal HTTPS SMTP relay when MAIL_RELAY_URL is set
+ * (bypasses Render Free outbound SMTP port blocks using port 443!).
+ * Falls back to direct Nodemailer SMTP for localhost / paid hosts.
+ */
+async function sendEmail({ to, subject, html }) {
+  const relayUrl = (process.env.MAIL_RELAY_URL || '').trim();
+  const relaySecret = (
+    process.env.INTERNAL_MAIL_SECRET ||
+    process.env.ADMIN_API_KEY ||
+    ''
+  ).trim();
+
+  if (relayUrl && relaySecret) {
+    try {
+      const res = await fetch(relayUrl, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-mail-secret': relaySecret,
+        },
+        body: JSON.stringify({ to, subject, html }),
+        signal: AbortSignal.timeout(12000),
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.success) {
+        console.error('[Mailer/Relay] Error:', res.status, data?.error);
+        return {
+          sent: false,
+          error: data?.error || `Mail relay failed (${res.status})`,
+        };
+      }
+      return { sent: true, error: '' };
+    } catch (err) {
+      console.error('[Mailer/Relay] Network error:', err.message);
+      return { sent: false, error: err.message };
+    }
   }
 
-  const from =
-    process.env.SMTP_FROM || `Kagaz Gully <${process.env.SMTP_USER}>`;
+  const transporter = createTransporter();
+  if (!transporter) {
+    console.warn('[Mailer] SMTP_USER/SMTP_PASS or MAIL_RELAY_URL not set.');
+    return { sent: false, error: 'Email service not configured on server' };
+  }
+
+  const from = process.env.SMTP_FROM || `Kagaz Gully <${process.env.SMTP_USER}>`;
+  try {
+    await transporter.sendMail({ from, to, subject, html });
+    return { sent: true, error: '' };
+  } catch (err) {
+    console.error('[Mailer/SMTP] Failed:', err.message);
+    return { sent: false, error: err.message };
+  }
+}
+
+export async function sendOrderPdfEmail(order, downloadItems) {
   const appUrl = (
     process.env.CLIENT_URL?.split(',')[0] || 'http://localhost:3000'
   ).trim();
@@ -84,30 +132,14 @@ export async function sendOrderPdfEmail(order, downloadItems) {
     </div>
   `;
 
-  try {
-    await transporter.sendMail({
-      from,
-      to: order.customerEmail,
-      subject: `Your Kagaz Gully Activity Packs (${order.orderNumber})`,
-      html,
-    });
-    return { sent: true, error: '' };
-  } catch (err) {
-    console.error('[Mailer] Failed to send order email:', err.message);
-    return { sent: false, error: err.message };
-  }
+  return sendEmail({
+    to: order.customerEmail,
+    subject: `Your Kagaz Gully Activity Packs (${order.orderNumber})`,
+    html,
+  });
 }
 
 export async function sendLoginOtpEmail(email, otp) {
-  const transporter = createTransporter();
-  if (!transporter) {
-    console.warn('[Mailer] SMTP_USER or SMTP_PASS not set. OTP email skipped.');
-    return { sent: false, error: 'SMTP not configured on server' };
-  }
-
-  const from =
-    process.env.SMTP_FROM || `Kagaz Gully <${process.env.SMTP_USER}>`;
-
   const html = `
     <div style="font-family:Nunito,Arial,sans-serif;background:#efe7e4;padding:24px;">
       <div style="max-width:460px;margin:0 auto;background:#fffbf8;border-radius:20px;padding:28px;border:1px solid #ebd9d2;text-align:center;">
@@ -126,16 +158,9 @@ export async function sendLoginOtpEmail(email, otp) {
     </div>
   `;
 
-  try {
-    await transporter.sendMail({
-      from,
-      to: email,
-      subject: `${otp} is your Kagaz Gully login code`,
-      html,
-    });
-    return { sent: true, error: '' };
-  } catch (err) {
-    console.error('[Mailer] Failed to send OTP email:', err.message);
-    return { sent: false, error: err.message };
-  }
+  return sendEmail({
+    to: email,
+    subject: `${otp} is your Kagaz Gully login code`,
+    html,
+  });
 }
