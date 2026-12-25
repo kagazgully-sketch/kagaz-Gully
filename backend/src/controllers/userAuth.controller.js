@@ -151,6 +151,7 @@ export async function requestOtp(req, res, next) {
       return res.status(503).json({
         success: false,
         message:
+          mailResult.error ||
           'Email service is not configured yet (add SMTP_USER & SMTP_PASS in backend/.env).',
       });
     }
