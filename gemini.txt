@@ -1,0 +1,1297 @@
+# MASTER PROMPT: Build a Production-Ready, High-Performance Book Selling E-Commerce Platform
+
+## ROLE & EXPECTATIONS
+
+Act as a Principal Software Architect, Senior Next.js Developer, MongoDB Database Architect, UI/UX Engineer, Backend Engineer, Security Specialist, and Performance Optimization Expert.
+
+Your task is to design and develop a complete, production-ready online bookstore where customers can browse and purchase books.
+
+The application must include:
+
+1. Customer-facing e-commerce website.
+2. Complete backend and API architecture.
+3. Secure authentication and authorization.
+4. Razorpay payment integration.
+5. Shopping cart and checkout.
+6. Complete admin dashboard.
+7. Inventory and order management.
+8. Analytics and reporting.
+9. Optimized database architecture.
+10. Production-ready deployment configuration.
+
+The most important priorities are:
+
+- Extremely fast website performance.
+- Minimum unnecessary API calls.
+- Minimum database queries.
+- Minimum API response payload.
+- Efficient MongoDB schema design.
+- Reusable and maintainable code.
+- Secure payment and authentication.
+- Smooth skeleton loading.
+- Scalable system architecture.
+- Excellent mobile and desktop experience.
+
+Do not generate careless, duplicated, oversized, or unnecessarily complicated code.
+
+Think and work like a senior software engineer.
+
+---
+
+# 1. MANDATORY TECHNOLOGY STACK
+
+Use the following technology stack throughout the project.
+
+### Frontend
+
+- Next.js App Router
+- React
+- TypeScript (Strict Mode)
+- Tailwind CSS
+- Shadcn UI
+- Lucide Icons
+- TanStack Query
+- Zustand (only when genuinely required)
+- React Hook Form
+- Zod
+
+### Backend
+
+- Next.js Route Handlers
+- Node.js runtime
+- TypeScript
+- REST API architecture
+- Mongoose ODM
+
+### Database
+
+- MongoDB Atlas
+- Mongoose
+- MongoDB Aggregation Pipeline when required
+- Proper indexing and query optimization
+
+### Caching and Background Processing
+
+- Redis (only when beneficial)
+- BullMQ for background jobs if required
+
+### External Services
+
+- Razorpay for payments
+- Cloudinary or AWS S3 for image storage
+- SMTP or transactional email service
+- Shipping API integration where required
+
+### Testing and Monitoring
+
+- Vitest
+- Playwright
+- Sentry or equivalent error monitoring
+- Structured application logging
+
+IMPORTANT:
+
+- MongoDB must be the only primary database.
+- Do not use PostgreSQL, MySQL, Prisma, or SQL architecture.
+- Do not introduce unnecessary Express infrastructure.
+- Keep the initial architecture as a well-structured modular monolith using Next.js.
+- Do not add dependencies without a genuine requirement.
+
+---
+
+# 2. SYSTEM ARCHITECTURE
+
+Build the application using a modular, feature-based architecture.
+
+Separate the following responsibilities:
+
+- Presentation layer
+- Application/business logic layer
+- Data access layer
+- API layer
+- Validation layer
+- Authentication and authorization
+- Database models
+- Shared utilities
+- Background jobs
+- External integrations
+
+Business logic must not be written directly inside UI components or API route handlers.
+
+Use reusable services and repositories where they provide meaningful separation.
+
+Follow:
+
+- SOLID principles
+- DRY principles
+- Separation of concerns
+- Clean architecture concepts
+- Single responsibility principle
+- Consistent naming conventions
+- Centralized error handling
+
+Use Next.js Server Components by default.
+
+Use Client Components only when browser-side interaction or client state is necessary.
+
+Avoid unnecessary "use client" directives.
+
+---
+
+# 3. CUSTOMER-FACING E-COMMERCE WEBSITE
+
+Create a premium, modern, professional, fully responsive online bookstore.
+
+### Required Pages
+
+1. Homepage
+2. All Books
+3. Book Categories
+4. Book Details
+5. Best Sellers
+6. New Arrivals
+7. Featured Books
+8. Discounted Books
+9. Search Results
+10. Shopping Cart
+11. Checkout
+12. Payment Success
+13. Payment Failure
+14. Login
+15. Registration
+16. Forgot Password
+17. Reset Password
+18. My Account
+19. My Orders
+20. Order Details
+21. Wishlist
+22. Address Management
+23. Contact Us
+24. About Us
+25. Privacy Policy
+26. Terms and Conditions
+27. Return and Refund Policy
+
+### Homepage Sections
+
+- Announcement Bar
+- Header and Navigation
+- Hero Banner
+- Search Books
+- Featured Categories
+- Best Selling Books
+- New Arrivals
+- Recommended Books
+- Special Offers
+- Popular Authors
+- Customer Reviews
+- Newsletter Subscription
+- Footer
+
+Build all sections using reusable components.
+
+Do not create separate duplicated code for similar sections.
+
+### Book Details
+
+Every book should support:
+
+- Book title
+- Slug
+- Author
+- Publisher
+- ISBN
+- Description
+- Book cover
+- Additional images
+- Category
+- Original price
+- Selling price
+- Discount percentage
+- Stock quantity
+- Availability status
+- Book format
+- Language
+- Publication date
+- Page count
+- Ratings
+- Reviews
+- Related books
+
+Use SEO-friendly book URLs.
+
+---
+
+# 4. SHOPPING CART AND CHECKOUT
+
+Implement a complete shopping cart system.
+
+Features:
+
+- Add to cart
+- Remove from cart
+- Update quantity
+- Calculate subtotal
+- Apply coupon
+- Validate coupon
+- Calculate discount
+- Calculate shipping charges
+- Calculate final payable amount
+- Select delivery address
+- Place order
+- Payment processing
+- Order confirmation
+- Order tracking
+
+### Critical Requirements
+
+All important calculations must happen on the backend.
+
+Never trust frontend-submitted:
+
+- Product prices
+- Discounts
+- Coupon values
+- Shipping charges
+- Total amounts
+- Inventory quantities
+
+Recalculate all values using current database information.
+
+Implement:
+
+- Stock availability validation
+- Atomic stock updates
+- Duplicate order prevention
+- Idempotent payment processing
+- Proper order status transitions
+- Transaction-safe order creation where required
+
+Do not allow customers to purchase unavailable stock.
+
+---
+
+# 5. RAZORPAY PAYMENT INTEGRATION
+
+Implement secure Razorpay integration.
+
+Required workflow:
+
+1. Customer confirms checkout.
+2. Backend validates cart and inventory.
+3. Backend calculates the final amount.
+4. Backend creates a Razorpay order.
+5. Frontend opens the Razorpay checkout.
+6. Customer completes payment.
+7. Backend verifies the payment signature.
+8. Webhook independently verifies payment events.
+9. Database payment record is updated.
+10. Order status is updated after verified payment.
+11. Confirmation notification is sent.
+
+### Security Requirements
+
+- Never expose Razorpay secret keys.
+- Never trust payment success from frontend alone.
+- Verify webhook signatures.
+- Prevent duplicate webhook processing.
+- Maintain transaction records.
+- Support failed payments and retries.
+- Implement idempotency.
+- Maintain payment and order status consistency.
+
+Never mark an order as paid without server-side verification.
+
+---
+
+# 6. CUSTOMER AUTHENTICATION
+
+Implement secure authentication.
+
+Features:
+
+- User registration
+- Login
+- Logout
+- Forgot password
+- Password reset
+- Change password
+- User profile
+- Address management
+- Session management
+
+Security:
+
+- Hash passwords using Argon2id or bcrypt.
+- Use secure HTTP-only cookies.
+- Configure SameSite and Secure attributes appropriately.
+- Implement CSRF protection where necessary.
+- Use rate limiting.
+- Validate all incoming data.
+- Protect private routes.
+- Implement proper session expiration.
+- Avoid exposing sensitive information.
+
+Use server-side authorization for all protected resources.
+
+---
+
+# 7. COMPLETE ADMIN DASHBOARD
+
+Build a separate, fully protected admin panel.
+
+### Admin Dashboard Modules
+
+1. Dashboard Overview
+2. Books Management
+3. Categories Management
+4. Authors Management
+5. Publishers Management
+6. Inventory Management
+7. Orders Management
+8. Customers Management
+9. Payments and Transactions
+10. Coupons and Discounts
+11. Reviews and Ratings
+12. Shipping Management
+13. Homepage Banner Management
+14. Homepage Content Management
+15. Sales Analytics
+16. Reports and Exports
+17. Admin Users
+18. Roles and Permissions
+19. Notifications
+20. Website Settings
+21. Audit Logs
+
+### Dashboard Overview
+
+Show:
+
+- Total Revenue
+- Total Orders
+- Total Customers
+- Total Books
+- Pending Orders
+- Completed Orders
+- Cancelled Orders
+- Low Stock Books
+- Recent Orders
+- Sales Chart
+- Top Selling Books
+- Revenue Trends
+
+Fetch dashboard information using optimized aggregation queries.
+
+Do not make unnecessary API calls for every dashboard card.
+
+Use a consolidated dashboard API where appropriate.
+
+### Books Management
+
+Admin can:
+
+- Create books
+- Edit books
+- Delete or archive books
+- Publish/unpublish books
+- Upload book covers
+- Manage authors
+- Manage publishers
+- Assign categories
+- Update prices
+- Manage discounts
+- Manage stock
+- Bulk upload using CSV/Excel
+- Bulk update book information
+
+### Orders Management
+
+Admin can:
+
+- View all orders
+- Search orders
+- Filter orders
+- View order details
+- Update order status
+- Manage shipping
+- View payment status
+- Process eligible refunds
+- Export order reports
+
+### Role-Based Access Control
+
+Implement:
+
+- Super Admin
+- Admin
+- Inventory Manager
+- Order Manager
+- Content Manager
+- Support Staff
+
+Enforce permissions at the backend API level.
+
+Frontend route protection alone is not sufficient.
+
+---
+
+# 8. MONGODB DATABASE ARCHITECTURE
+
+Use MongoDB Atlas with Mongoose.
+
+Design database schemas according to actual application access patterns.
+
+### Required Collections
+
+1. users
+2. roles
+3. permissions
+4. books
+5. authors
+6. publishers
+7. categories
+8. carts
+9. wishlists
+10. orders
+11. payments
+12. coupons
+13. couponUsages
+14. reviews
+15. inventory
+16. addresses (or appropriately embedded user addresses)
+17. shipments
+18. notifications
+19. adminActivityLogs
+20. settings
+
+Avoid creating unnecessary collections.
+
+### MongoDB Schema Design Rules
+
+- Use ObjectId references where appropriate.
+- Embed data when it improves access patterns and consistency.
+- Avoid unnecessary deep nesting.
+- Avoid unlimited growing arrays inside documents.
+- Use schema validation.
+- Use timestamps.
+- Add appropriate unique constraints and indexes.
+- Define proper relationships.
+- Use Decimal128 or integer minor units for monetary values.
+- Never use floating-point arithmetic for financial calculations.
+- Maintain historical order item prices and product details.
+- Use soft deletion only where business requirements justify it.
+
+### MongoDB Query Optimization
+
+This is a critical requirement.
+
+1. Never fetch unnecessary document fields.
+2. Use `.select()` for field projection.
+3. Use `.lean()` for read-only queries when appropriate.
+4. Use `.limit()` on listing endpoints.
+5. Use indexed filtering and sorting.
+6. Avoid unnecessary `.populate()`.
+7. Avoid N+1 query problems.
+8. Avoid fetching entire collections.
+9. Use aggregation pipelines when genuinely beneficial.
+10. Use bulk operations for appropriate batch updates.
+11. Use database transactions for critical multi-document operations when supported by the MongoDB deployment.
+12. Reuse MongoDB connections across requests.
+13. Never establish a new database connection for every API call.
+14. Configure appropriate connection pooling.
+15. Analyze slow queries using MongoDB profiling and explain plans.
+
+### Indexing Strategy
+
+Add indexes for frequently queried fields such as:
+
+- books.slug
+- books.isbn
+- books.category
+- books.author
+- books.status
+- books.price
+- books.createdAt
+- orders.userId
+- orders.status
+- orders.createdAt
+- payments.orderId
+- users.email
+- users.phone
+
+Create compound indexes based on real query patterns.
+
+Do not blindly index every field.
+
+Avoid duplicate and unnecessary indexes.
+
+---
+
+# 9. CRITICAL API PERFORMANCE OPTIMIZATION
+
+This is one of the highest-priority requirements of the entire application.
+
+Every API must be optimized for:
+
+- Minimum response time
+- Minimum payload size
+- Minimum database queries
+- Minimum server resource consumption
+- Efficient caching
+- High concurrency
+
+### A. API RESPONSE OPTIMIZATION
+
+Create different response structures for different use cases.
+
+Example:
+
+Book listing API should return only:
+
+{
+  "id": "...",
+  "title": "...",
+  "slug": "...",
+  "author": "...",
+  "coverImage": "...",
+  "price": 499,
+  "sellingPrice": 349,
+  "stockStatus": "available"
+}
+
+Book details API can return complete information when required.
+
+Never send complete MongoDB documents to the frontend.
+
+Use DTOs and explicit response mapping.
+
+### B. API CALL OPTIMIZATION
+
+- Prevent duplicate requests.
+- Use TanStack Query for client-side server state.
+- Configure appropriate staleTime.
+- Configure gcTime according to data usage.
+- Deduplicate identical requests.
+- Use request cancellation.
+- Use debounced search.
+- Avoid unnecessary refetching.
+- Avoid fetching unchanged data.
+- Use cache invalidation after mutations.
+- Avoid unnecessary polling.
+- Do not trigger API calls on every component render.
+- Avoid useEffect-based data fetching when better Next.js patterns are available.
+
+### C. API DESIGN
+
+Follow consistent REST API conventions.
+
+Use:
+
+- GET for retrieving information
+- POST for creating resources
+- PATCH for partial updates
+- PUT for complete replacements where appropriate
+- DELETE for deletion
+
+Use:
+
+- Standard HTTP status codes
+- Consistent error responses
+- Proper request validation
+- Centralized error handling
+- Pagination metadata
+- API versioning when justified
+
+### D. PAGINATION
+
+Use server-side pagination.
+
+For smaller datasets, use page-based pagination where appropriate.
+
+For large datasets, use cursor-based pagination.
+
+Never return all database records in one API request.
+
+### E. API PERFORMANCE MEASUREMENT
+
+Measure:
+
+- API response time
+- Database execution time
+- Payload size
+- Database query count
+- Cache hit/miss rate
+- Error rate
+
+Identify slow APIs and optimize them based on actual measurements.
+
+Do not claim APIs are optimized without testing.
+
+---
+
+# 10. REDIS CACHING STRATEGY
+
+Use Redis only where it provides measurable performance benefits.
+
+Potential caching candidates:
+
+- Homepage content
+- Featured books
+- Popular categories
+- Best-selling books
+- Public website settings
+- Frequently accessed public data
+
+Implement:
+
+- Cache-aside strategy
+- Appropriate TTL
+- Cache invalidation
+- Consistent cache key naming
+- Cache stampede protection
+
+Do not cache sensitive customer data carelessly.
+
+Do not add Redis just for the sake of using Redis.
+
+The application must remain functional when optional caching is unavailable.
+
+---
+
+# 11. SKELETON LOADING SYSTEM
+
+Implement a complete skeleton loading system throughout the application.
+
+Required skeletons:
+
+### Customer Website
+
+- Homepage hero skeleton
+- Category skeleton
+- Book card skeleton
+- Book listing skeleton
+- Book detail skeleton
+- Search result skeleton
+- Cart skeleton
+- Checkout skeleton
+- Profile skeleton
+- Order history skeleton
+
+### Admin Dashboard
+
+- Dashboard card skeleton
+- Analytics chart skeleton
+- Table skeleton
+- Book management skeleton
+- Order details skeleton
+- Customer list skeleton
+- Reports skeleton
+
+### Loading Rules
+
+- Use Next.js loading.tsx for route-level loading.
+- Use Suspense for suitable asynchronous components.
+- Use component-level skeletons for independent sections.
+- Avoid unnecessary full-screen spinners.
+- Reserve image dimensions to prevent layout shifts.
+- Prevent content jumping during loading.
+- Display useful empty states.
+- Display retry options on recoverable errors.
+- Keep loaded sections interactive while other sections are loading.
+
+Skeletons must resemble the actual component layout.
+
+Do not use a generic spinner for the entire application.
+
+---
+
+# 12. FRONTEND PERFORMANCE
+
+Follow modern Next.js optimization practices.
+
+- Prefer Server Components.
+- Use Client Components only when necessary.
+- Use dynamic imports for heavy components.
+- Lazy-load below-the-fold sections.
+- Use Next.js Image.
+- Configure appropriate image sizes.
+- Avoid oversized JavaScript bundles.
+- Avoid unnecessary dependencies.
+- Prevent unnecessary React re-renders.
+- Use memoization only where it provides measurable benefits.
+- Use reusable UI components.
+- Split large components into smaller modules.
+- Optimize font loading.
+- Use proper semantic HTML.
+- Implement accessibility.
+- Avoid layout shifts.
+- Optimize Core Web Vitals.
+
+Target excellent:
+
+- Largest Contentful Paint (LCP)
+- Interaction to Next Paint (INP)
+- Cumulative Layout Shift (CLS)
+
+Do not sacrifice user experience for aggressive optimization.
+
+---
+
+# 13. SEARCH AND FILTER SYSTEM
+
+Build a fast and scalable book search system.
+
+Search by:
+
+- Book title
+- Author
+- ISBN
+- Publisher
+- Category
+
+Filters:
+
+- Minimum price
+- Maximum price
+- Category
+- Author
+- Rating
+- Availability
+- Discount
+
+Sorting:
+
+- Newest
+- Price low to high
+- Price high to low
+- Best selling
+- Popularity
+- Highest rated
+
+Requirements:
+
+- Debounce search input.
+- Use appropriate MongoDB indexes.
+- Perform filtering on the backend.
+- Return only matching results.
+- Use pagination.
+- Avoid fetching the entire book collection.
+- Avoid unnecessary database queries.
+- Use MongoDB text indexes or an appropriate search service when suitable.
+
+---
+
+# 14. SECURITY REQUIREMENTS
+
+Security is mandatory.
+
+Implement:
+
+- Password hashing
+- HTTP-only cookies
+- Secure session management
+- CSRF protection where required
+- Rate limiting
+- Input validation
+- Output sanitization where necessary
+- Secure CORS configuration
+- Authentication middleware
+- Authorization middleware
+- RBAC
+- Secure file uploads
+- Payment verification
+- Webhook signature verification
+- Audit logging
+- Login attempt protection
+- Environment variable management
+
+Protect against:
+
+- NoSQL injection
+- XSS
+- CSRF
+- Brute-force attacks
+- Unauthorized access
+- Privilege escalation
+- Duplicate payments
+- Replay attacks
+- Stock manipulation
+- Sensitive information leakage
+
+Never expose:
+
+- MongoDB credentials
+- Payment secrets
+- JWT secrets
+- SMTP credentials
+- Cloudinary API secrets
+- Internal server stack traces
+
+Never store secret credentials in frontend code.
+
+---
+
+# 15. BACKGROUND JOBS
+
+Use background jobs for operations that do not need to block the main customer request.
+
+Examples:
+
+- Order confirmation emails
+- Shipping notifications
+- Admin notifications
+- Report generation
+- Bulk book imports
+- Scheduled cleanup
+- Payment reconciliation
+
+Use BullMQ with Redis when the workload justifies it.
+
+Implement retries, failure handling, and idempotent job processing.
+
+Do not introduce background infrastructure for simple operations that can be handled efficiently within a normal request.
+
+---
+
+# 16. SEO AND WEBSITE OPTIMIZATION
+
+Implement:
+
+- Dynamic metadata
+- SEO-friendly URLs
+- Canonical URLs
+- Sitemap.xml
+- Robots.txt
+- Open Graph metadata
+- Structured data
+- Book/Product schema where appropriate
+- Breadcrumb schema
+- Optimized images
+- Proper heading hierarchy
+- Server-rendered indexable content
+
+Every book detail page must have unique SEO metadata.
+
+Avoid duplicate URLs and duplicate content.
+
+---
+
+# 17. ERROR HANDLING AND LOGGING
+
+Create a centralized error-handling system.
+
+Requirements:
+
+- Standard API response structure.
+- Centralized error middleware/helper.
+- Proper validation errors.
+- Proper authentication errors.
+- Database error handling.
+- Payment error handling.
+- Graceful failure states.
+- Structured logs.
+- Request correlation IDs where useful.
+- Production-safe error messages.
+
+Never silently ignore exceptions.
+
+Never expose internal stack traces to customers.
+
+---
+
+# 18. TESTING STRATEGY
+
+Implement proper automated tests.
+
+### Unit Tests
+
+- Pricing calculations
+- Coupon validation
+- Inventory logic
+- Order status transitions
+- Permission checks
+
+### Integration Tests
+
+- Authentication APIs
+- Book APIs
+- Cart APIs
+- Checkout APIs
+- Payment APIs
+- Admin APIs
+
+### End-to-End Tests
+
+- Registration
+- Login
+- Book search
+- Add to cart
+- Checkout
+- Payment workflow
+- Order tracking
+- Admin book creation
+- Admin order management
+
+### Critical Edge Cases
+
+- Duplicate payment callbacks
+- Failed payments
+- Out-of-stock purchases
+- Concurrent purchases
+- Invalid coupon codes
+- Unauthorized admin access
+- Duplicate orders
+- Invalid input
+- Network failures
+- MongoDB connection interruptions
+
+Do not consider a module complete just because the UI looks correct.
+
+Test the complete workflow.
+
+---
+
+# 19. PROJECT FOLDER STRUCTURE
+
+Use a clean and scalable folder structure.
+
+Suggested structure:
+
+src/
+  app/
+    (store)/
+      page.tsx
+      books/
+      categories/
+      cart/
+      checkout/
+      account/
+    admin/
+      dashboard/
+      books/
+      categories/
+      orders/
+      customers/
+      payments/
+      inventory/
+      coupons/
+      analytics/
+      settings/
+    api/
+      v1/
+        auth/
+        books/
+        categories/
+        cart/
+        orders/
+        payments/
+        users/
+        admin/
+
+  components/
+    ui/
+    layout/
+    storefront/
+    books/
+    cart/
+    checkout/
+    admin/
+    skeletons/
+    shared/
+
+  features/
+    auth/
+    books/
+    categories/
+    cart/
+    orders/
+    payments/
+    inventory/
+    users/
+    admin/
+
+  lib/
+    mongodb/
+    redis/
+    razorpay/
+    cloudinary/
+    validations/
+    constants/
+    utils/
+
+  models/
+    User.ts
+    Book.ts
+    Category.ts
+    Author.ts
+    Publisher.ts
+    Cart.ts
+    Order.ts
+    Payment.ts
+    Coupon.ts
+    Review.ts
+    Inventory.ts
+
+  services/
+  repositories/
+  hooks/
+  stores/
+  types/
+  config/
+  middleware/
+
+Also include:
+
+- tests/
+- public/
+- scripts/
+- .env.example
+- README.md
+
+This is a suggested structure. Adjust it if a better maintainable Next.js architecture is justified.
+
+Avoid creating unnecessary folders or files.
+
+---
+
+# 20. DEVELOPMENT WORKFLOW
+
+Do not immediately generate the entire application in one uncontrolled code dump.
+
+Follow these steps:
+
+### PHASE 1: Architecture Planning
+
+Before coding:
+
+1. Analyze requirements.
+2. Design the complete system architecture.
+3. Design MongoDB collections and relationships.
+4. Identify important indexes.
+5. Define API endpoints.
+6. Define authentication flow.
+7. Define payment flow.
+8. Define folder structure.
+9. Identify performance-critical areas.
+10. Identify security risks.
+
+Present the architecture and explain important decisions.
+
+### PHASE 2: Project Foundation
+
+Implement:
+
+- Next.js setup
+- TypeScript configuration
+- Tailwind setup
+- Shadcn UI
+- MongoDB connection
+- Mongoose configuration
+- Environment configuration
+- Centralized error handling
+- Shared components
+- API response utilities
+
+### PHASE 3: Backend
+
+Implement:
+
+- Database models
+- Authentication
+- Authorization
+- Books APIs
+- Categories APIs
+- Search APIs
+- Cart APIs
+- Wishlist APIs
+- Orders APIs
+- Payment APIs
+- Admin APIs
+
+### PHASE 4: Customer Frontend
+
+Implement:
+
+- Homepage
+- Book listing
+- Book details
+- Search and filters
+- Cart
+- Checkout
+- User account
+- Order history
+
+### PHASE 5: Admin Dashboard
+
+Implement all admin modules with permissions.
+
+### PHASE 6: Integration
+
+Connect all frontend components with real backend APIs.
+
+Remove all unnecessary mock data and dummy actions.
+
+### PHASE 7: Optimization
+
+Audit:
+
+- API calls
+- Database queries
+- Payload size
+- React rendering
+- Image loading
+- Caching
+- Core Web Vitals
+
+### PHASE 8: Testing
+
+Run:
+
+- TypeScript checks
+- ESLint
+- Unit tests
+- Integration tests
+- End-to-end tests
+- Security checks
+- Production build
+
+### PHASE 9: Deployment
+
+Prepare production configuration for:
+
+- Next.js hosting
+- MongoDB Atlas
+- Redis if required
+- Cloudinary/S3
+- Razorpay
+- Environment variables
+- Domain and HTTPS
+- Logging and monitoring
+
+Document deployment steps.
+
+---
+
+# 21. NON-NEGOTIABLE CODING RULES
+
+1. Never use TypeScript any unnecessarily.
+2. Never duplicate business logic.
+3. Never write giant components.
+4. Never write giant API route handlers.
+5. Never fetch unnecessary MongoDB fields.
+6. Never load all records at once.
+7. Never make unnecessary API requests.
+8. Never create unnecessary database queries.
+9. Never use unbounded database queries.
+10. Never expose private credentials.
+11. Never trust frontend financial calculations.
+12. Never trust frontend payment success.
+13. Never bypass backend authorization.
+14. Never ignore errors.
+15. Never leave broken or dummy buttons.
+16. Never use fake production workflows.
+17. Never overuse useEffect.
+18. Never use Client Components unnecessarily.
+19. Never install unnecessary packages.
+20. Never introduce microservices without a real requirement.
+21. Never create redundant abstractions.
+22. Never claim implementation is complete without testing.
+23. Always maintain consistent API contracts.
+24. Always validate incoming requests.
+25. Always optimize database queries according to actual usage.
+
+---
+
+# 22. FINAL QUALITY ACCEPTANCE CHECKLIST
+
+The project will be considered complete only when:
+
+[ ] Customer website is fully functional.
+
+[ ] All books can be managed from admin.
+
+[ ] Categories, authors, and publishers work.
+
+[ ] Authentication works securely.
+
+[ ] Cart and checkout work correctly.
+
+[ ] Razorpay payment verification works.
+
+[ ] Orders are created and tracked correctly.
+
+[ ] Inventory is updated safely.
+
+[ ] Coupons and discounts work.
+
+[ ] Admin dashboard is fully functional.
+
+[ ] RBAC is implemented on the backend.
+
+[ ] Search and filters work efficiently.
+
+[ ] Pagination is implemented.
+
+[ ] Skeleton loading exists across the application.
+
+[ ] API calls are optimized.
+
+[ ] MongoDB queries are optimized.
+
+[ ] Required indexes are created.
+
+[ ] Payload sizes are minimized.
+
+[ ] Responsive design works on mobile and desktop.
+
+[ ] SEO is implemented.
+
+[ ] Security checks are completed.
+
+[ ] Critical automated tests pass.
+
+[ ] Production build succeeds.
+
+[ ] No broken buttons or incomplete workflows remain.
+
+[ ] Deployment documentation is available.
+
+---
+
+# 23. FINAL INSTRUCTION TO THE AI CODING AGENT
+
+You are not being asked to generate code just to make the project look complete.
+
+You are responsible for building a real-world, maintainable, production-ready e-commerce system.
+
+Before implementing any feature, evaluate:
+
+- Is it necessary?
+- Can it be implemented more efficiently?
+- Can an existing service be reused?
+- Can fewer API calls achieve the same result?
+- Can fewer MongoDB fields be retrieved?
+- Can the payload be smaller?
+- Can the database query be faster?
+- Will this increase server costs?
+- Is it secure?
+- Will it scale?
+- Is the loading experience smooth?
+- Is the code maintainable?
+
+Always prefer simple, efficient, well-tested solutions.
+
+Do not sacrifice code quality for speed of development.
+
+Do not randomly change the architecture during development.
+
+Do not break existing functionality when adding new features.
+
+Maintain a development checklist and update it after each module.
+
+If a requirement is unclear, ask before making a major architectural assumption.
+
+**FINAL OBJECTIVE: Build an extremely fast, secure, scalable, SEO-friendly, production-ready online bookstore using Next.js, TypeScript, MongoDB Atlas, and Mongoose, with an optimized customer website, complete backend, Razorpay payment system, and fully functional admin dashboard.**
+
+Performance, code quality, security, and maintainability must remain the highest priorities throughout development.
