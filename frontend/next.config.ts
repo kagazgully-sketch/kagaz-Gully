@@ -2,6 +2,15 @@ import type { NextConfig } from 'next';
 
 const isProd = process.env.NODE_ENV === 'production';
 
+function getApiOrigin(): string {
+  const raw = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000';
+  try {
+    return new URL(raw).origin;
+  } catch {
+    return raw;
+  }
+}
+
 const cspDirectives = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' https://checkout.razorpay.com" + (isProd ? '' : " 'unsafe-eval'"),
@@ -9,7 +18,7 @@ const cspDirectives = [
   "img-src 'self' https://res.cloudinary.com data: blob:",
   "media-src 'self' https://res.cloudinary.com data: blob:",
   "font-src 'self' https://fonts.gstatic.com data:",
-  `connect-src 'self' ${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000'} https://api.razorpay.com https://lumberjack.razorpay.com https://checkout.razorpay.com`,
+  `connect-src 'self' ${getApiOrigin()} https://api.razorpay.com https://lumberjack.razorpay.com https://checkout.razorpay.com`,
   "frame-src 'self' https://api.razorpay.com https://checkout.razorpay.com",
   "object-src 'none'",
   "base-uri 'self'",
