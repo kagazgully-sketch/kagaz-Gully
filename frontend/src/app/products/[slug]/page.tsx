@@ -1,7 +1,9 @@
+import { cache } from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { FileText, Star, User } from 'lucide-react';
+import { getPublicProducts } from '@/lib/serverApi';
 import { FloatingProductVideo } from '@/components/FloatingProductVideo';
 import { PriceText, SavingsPill } from '@/components/PriceText';
 import type { ProductCardItem } from '@/components/ProductCard';
@@ -56,60 +58,37 @@ function sanitizeProductHtml(raw?: string): string {
     .trim();
 }
 
-async function fetchProductBySlug(slug: string): Promise<ProductDetailData | null> {
-  try {
-    const res = await fetch(`${API_BASE}/products/${encodeURIComponent(slug)}`, {
-      next: { revalidate: 30 },
-      signal: AbortSignal.timeout(3000),
-    });
-    if (!res.ok) return null;
-    return res.json();
-  } catch {
-    return null;
+const fetchProductBySlug = cache(
+  async (slug: string): Promise<ProductDetailData | null> => {
+    try {
+      const res = await fetch(`${API_BASE}/products/${encodeURIComponent(slug)}`, {
+        next: { revalidate: 60 },
+        signal: AbortSignal.timeout(3000),
+      });
+      if (!res.ok) return null;
+      return res.json();
+    } catch {
+      return null;
+    }
   }
-}
+);
 
-async function fetchRecommendedProducts(
+function pickRecommendedProducts(
+  allProducts: ProductCardItem[],
   excludeId: string,
   relatedCollectionId?: string | null
-): Promise<ProductCardItem[]> {
-  try {
-    const endpoint = relatedCollectionId
-      ? `${API_BASE}/products?collection=${encodeURIComponent(relatedCollectionId)}`
-      : `${API_BASE}/products`;
-    const res = await fetch(endpoint, {
-      next: { revalidate: 60 },
-      signal: AbortSignal.timeout(2500),
-    });
-    const data = res.ok ? await res.json() : { products: [] };
-    let list: ProductCardItem[] = Array.isArray(data.products)
-      ? data.products.filter((p: ProductCardItem) => p.id !== excludeId)
-      : [];
-
-    if (relatedCollectionId && list.length < 4) {
-      const fallbackRes = await fetch(`${API_BASE}/products`, {
-        next: { revalidate: 60 },
-        signal: AbortSignal.timeout(2500),
-      });
-      if (fallbackRes.ok) {
-        const fallbackData = await fallbackRes.json();
-        const extra: ProductCardItem[] = Array.isArray(fallbackData.products)
-          ? fallbackData.products
-          : [];
-        const seen = new Set(list.map((p) => p.id));
-        for (const item of extra) {
-          if (item.id !== excludeId && !seen.has(item.id)) {
-            list.push(item);
-            seen.add(item.id);
-          }
-        }
-      }
-    }
-
-    return list.slice(0, 8);
-  } catch {
-    return [];
+): ProductCardItem[] {
+  const candidates = allProducts.filter((p) => p.id !== excludeId);
+  if (!relatedCollectionId) {
+    return candidates.slice(0, 8);
   }
+  const sameCollection = candidates.filter((p) => {
+    const colIds = (p as { collectionIds?: string[] }).collectionIds;
+    return Array.isArray(colIds) && colIds.includes(relatedCollectionId);
+  });
+  const seen = new Set(sameCollection.map((p) => p.id));
+  const rest = candidates.filter((p) => !seen.has(p.id));
+  return [...sameCollection, ...rest].slice(0, 8);
 }
 
 export async function generateMetadata({
@@ -171,14 +150,19 @@ export default async function ProductDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const data = await fetchProductBySlug(slug);
+  // Fetch product & cached catalog in parallel (zero sequential waterfall!)
+  const [data, allProductsRaw] = await Promise.all([
+    fetchProductBySlug(slug),
+    getPublicProducts(),
+  ]);
 
   if (!data) {
     notFound();
   }
 
   const { product } = data;
-  const recommendedProducts = await fetchRecommendedProducts(
+  const recommendedProducts = pickRecommendedProducts(
+    allProductsRaw as ProductCardItem[],
     product.id,
     product.relatedCollectionId
   );

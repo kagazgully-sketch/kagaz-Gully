@@ -1,3 +1,4 @@
+import compression from 'compression';
 import express from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -84,6 +85,7 @@ app.post(
 
 app.use(express.json({ limit: '100kb' }));
 app.use(express.urlencoded({ extended: false, limit: '100kb' }));
+app.use(compression({ threshold: 512 }));
 app.use(hpp());
 app.use(sanitizeRequest);
 

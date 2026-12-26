@@ -133,7 +133,7 @@ export function KagazAssistant() {
         <div
           role="dialog"
           aria-label="Kagaz Helper Assistant"
-          className="animate-page-enter flex w-[calc(100vw-1.5rem)] max-w-[330px] flex-col overflow-hidden rounded-3xl border border-white/75 bg-white/95 shadow-[0_18px_44px_rgba(82,10,56,0.22)] ring-1 ring-plum/5 backdrop-blur-xl sm:w-[340px]"
+          className="animate-page-enter flex w-[calc(100vw-1.5rem)] max-w-[330px] flex-col overflow-hidden rounded-3xl border border-white/75 bg-white/95 shadow-[0_18px_44px_rgba(82,10,56,0.22)] ring-1 ring-plum/5 backdrop-blur-sm sm:w-[340px]"
         >
           {/* Header */}
           <div className="flex items-center justify-between bg-plum px-3.5 py-2.5 text-white">

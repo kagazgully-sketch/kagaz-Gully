@@ -389,7 +389,7 @@ export function BundleBuilder({
       {hydrated && selectedProducts.length > 0 && (
         <div
           aria-hidden={inlineCtaVisible}
-          className={`fixed inset-x-3 bottom-[5.4rem] z-40 mx-auto flex max-w-md items-center justify-between gap-2.5 rounded-full border border-white/75 bg-white/92 py-1.5 pr-1.5 pl-2.5 shadow-[0_12px_36px_rgba(82,10,56,0.2)] ring-1 ring-plum/5 backdrop-blur-xl transition-all duration-300 lg:hidden ${
+          className={`fixed inset-x-3 bottom-[5.4rem] z-40 mx-auto flex max-w-md items-center justify-between gap-2.5 rounded-full border border-white/75 bg-white/95 py-1.5 pr-1.5 pl-2.5 shadow-[0_12px_36px_rgba(82,10,56,0.2)] ring-1 ring-plum/5 backdrop-blur-sm transition-all duration-300 lg:hidden ${
             inlineCtaVisible
               ? 'pointer-events-none translate-y-6 opacity-0'
               : 'translate-y-0 opacity-100'

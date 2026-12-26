@@ -247,7 +247,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
           }
         }
         try {
-          localStorage.setItem(CART_CACHE_KEY, JSON.stringify(next));
+          localStorage.setItem(CART_CACHE_KEY, JSON.stringify({ items: next }));
         } catch {
           // ignore
         }

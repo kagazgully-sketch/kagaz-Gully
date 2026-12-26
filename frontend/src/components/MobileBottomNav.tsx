@@ -339,7 +339,7 @@ export function MobileBottomNav({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="mx-auto max-w-md touch-auto rounded-[26px] border border-white/85 bg-white/95 p-3.5 shadow-[0_22px_50px_rgba(61,6,41,0.28)] ring-1 ring-plum/5 backdrop-blur-xl"
+            className="mx-auto max-w-md touch-auto rounded-[26px] border border-white/85 bg-white/95 p-3.5 shadow-[0_22px_50px_rgba(61,6,41,0.28)] ring-1 ring-plum/5 backdrop-blur-sm"
           >
             <div className="flex items-center gap-2 rounded-2xl border border-plum/10 bg-page/80 px-3.5 py-2.5 focus-within:border-brand-red/50 focus-within:bg-white focus-within:ring-2 focus-within:ring-brand-red/12">
               <Search className="h-4 w-4 shrink-0 text-brand-red" />
@@ -447,7 +447,7 @@ export function MobileBottomNav({
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="fixed inset-x-3 bottom-[5.4rem] mx-auto max-w-md touch-auto rounded-3xl border border-white/75 bg-white/90 p-4 shadow-[0_14px_40px_rgba(82,10,56,0.2)] ring-1 ring-plum/5 backdrop-blur-xl"
+            className="fixed inset-x-3 bottom-[5.4rem] mx-auto max-w-md touch-auto rounded-3xl border border-white/75 bg-white/95 p-4 shadow-[0_14px_40px_rgba(82,10,56,0.2)] ring-1 ring-plum/5 backdrop-blur-sm"
           >
             <div className="mb-3 flex items-center justify-between px-1">
               <span className="font-display text-base font-bold text-plum">
@@ -505,7 +505,7 @@ export function MobileBottomNav({
       {/* Floating Glassy Bottom Dock with Raised Center Search Mascot & Cute Icons */}
       <nav
         aria-label="Mobile bottom navigation"
-        className="animate-page-enter fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 mx-auto max-w-md rounded-full border border-white/70 bg-white/82 px-1.5 py-1.5 shadow-[0_12px_34px_rgba(82,10,56,0.18)] ring-1 ring-plum/5 backdrop-blur-xl lg:hidden"
+        className="animate-page-enter fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 mx-auto max-w-md rounded-full border border-white/70 bg-white/92 px-1.5 py-1.5 shadow-[0_12px_34px_rgba(82,10,56,0.18)] ring-1 ring-plum/5 backdrop-blur-sm lg:hidden"
       >
         <div className="relative grid grid-cols-5 items-center">
           {/* Sliding Glass Pill Indicator */}

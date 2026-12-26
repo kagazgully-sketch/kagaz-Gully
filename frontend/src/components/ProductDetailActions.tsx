@@ -41,8 +41,8 @@ export function ProductDetailActions({ product }: { product: ProductCardItem }) 
     setTimeout(() => setAdded(false), 1400);
   }
 
-  async function handleBuyNow(e: React.MouseEvent<HTMLButtonElement>) {
-    await addToCart(product, e.currentTarget, quantity);
+  function handleBuyNow(e: React.MouseEvent<HTMLButtonElement>) {
+    void addToCart(product, e.currentTarget, quantity);
     openDrawer();
   }
 
@@ -118,7 +118,7 @@ export function ProductDetailActions({ product }: { product: ProductCardItem }) 
         <div
           suppressHydrationWarning
           aria-hidden={!showStickyBar}
-          className={`fixed inset-x-3 bottom-[5.4rem] z-50 mx-auto max-w-md rounded-2xl border border-white/65 bg-white/95 px-3.5 py-2 shadow-[0_10px_30px_rgba(82,10,56,0.18)] ring-1 ring-plum/5 backdrop-blur-xl transition-all duration-300 lg:hidden ${
+          className={`fixed inset-x-3 bottom-[5.4rem] z-50 mx-auto max-w-md rounded-2xl border border-white/65 bg-white/95 px-3.5 py-2 shadow-[0_10px_30px_rgba(82,10,56,0.18)] ring-1 ring-plum/5 backdrop-blur-sm transition-all duration-300 lg:hidden ${
             showStickyBar
               ? 'translate-y-0 opacity-100'
               : 'pointer-events-none translate-y-6 opacity-0'
