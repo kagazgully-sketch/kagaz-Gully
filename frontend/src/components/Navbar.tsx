@@ -89,6 +89,21 @@ export function Navbar({
       suppressHydrationWarning
       className="sticky top-0 z-50 w-full bg-[#c3100c] md:bg-page/90 md:px-5 md:pt-4 md:pb-2 md:backdrop-blur-sm lg:px-6"
     >
+      {/* Always-visible rounded-[26px] top corners hanging directly below the sticky red mobile header */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 26 26"
+        className="pointer-events-none absolute top-full left-[6px] h-[26px] w-[26px] md:hidden"
+      >
+        <path d="M0 0 H26 A26 26 0 0 0 0 26 Z" fill="#c3100c" />
+      </svg>
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 26 26"
+        className="pointer-events-none absolute top-full right-[6px] h-[26px] w-[26px] md:hidden"
+      >
+        <path d="M26 0 H0 A26 26 0 0 1 26 26 Z" fill="#c3100c" />
+      </svg>
       {/* Native Luxury Mobile App Header on Red Frame */}
       <div className="flex items-center justify-between gap-3 bg-[#c3100c] px-4 pt-[max(0.625rem,env(safe-area-inset-top))] pb-2.5 md:hidden">
         <Link
