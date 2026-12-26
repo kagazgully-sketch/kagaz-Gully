@@ -87,7 +87,7 @@ export function Navbar({
   return (
     <header
       suppressHydrationWarning
-      className="relative z-50 w-full shrink-0 bg-[#c3100c] md:sticky md:top-0 md:bg-page/90 md:px-5 md:pt-4 md:pb-2 md:backdrop-blur-sm lg:px-6"
+      className="sticky top-0 z-50 w-full bg-[#c3100c] md:bg-page/90 md:px-5 md:pt-4 md:pb-2 md:backdrop-blur-sm lg:px-6"
     >
       {/* Native Luxury Mobile App Header on Red Frame */}
       <div className="flex items-center justify-between gap-3 bg-[#c3100c] px-4 pt-[max(0.625rem,env(safe-area-inset-top))] pb-2.5 md:hidden">

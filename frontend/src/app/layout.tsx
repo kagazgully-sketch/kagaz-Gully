@@ -8,10 +8,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: [
-    { media: '(max-width: 767px)', color: '#c3100c' },
-    { media: '(min-width: 768px)', color: '#efe7e4' },
-  ],
+  themeColor: '#c3100c',
 };
 
 export const metadata: Metadata = {
