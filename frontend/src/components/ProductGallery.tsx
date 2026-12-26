@@ -1,6 +1,7 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
 
@@ -11,9 +12,14 @@ export function ProductGallery({
   title: string;
   images: string[];
 }) {
+  const [mounted, setMounted] = useState(false);
   const [activeIdx, setActiveIdx] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const touchStartX = useRef<number | null>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const safeImages = images.filter(Boolean);
   const current = safeImages[activeIdx] || safeImages[0] || '';
@@ -127,65 +133,104 @@ export function ProductGallery({
         </div>
       </div>
 
-      {/* Lightbox Modal */}
-      {lightboxOpen && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${title} image preview`}
-          onClick={() => setLightboxOpen(false)}
-          className="fixed inset-0 z-[120] flex items-center justify-center bg-black/80 p-4 backdrop-blur-xs"
-        >
-          <button
-            type="button"
-            onClick={() => setLightboxOpen(false)}
-            aria-label="Close preview"
-            className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-plum shadow-md hover:bg-white"
-          >
-            <X className="h-5 w-5" />
-          </button>
-
-          {safeImages.length > 1 && (
-            <>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  prevImage();
-                }}
-                aria-label="Previous image"
-                className="absolute left-3 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-plum shadow-md hover:bg-white sm:left-6"
-              >
-                <ChevronLeft className="h-5 w-5" />
-              </button>
-              <button
-                type="button"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  nextImage();
-                }}
-                aria-label="Next image"
-                className="absolute right-3 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-plum shadow-md hover:bg-white sm:right-6"
-              >
-                <ChevronRight className="h-5 w-5" />
-              </button>
-            </>
-          )}
-
+      {/* Lightbox Modal (portaled to document.body so it always sits above Navbar, Dock & AI) */}
+      {mounted &&
+        lightboxOpen &&
+        createPortal(
           <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative aspect-[4/5] max-h-[88vh] w-full max-w-lg overflow-hidden rounded-2xl bg-surface shadow-2xl"
+            data-scroll-lock="true"
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${title} image preview`}
+            onClick={() => setLightboxOpen(false)}
+            className="fixed inset-0 z-[140] flex flex-col items-center justify-center overscroll-none bg-black/88 p-4 backdrop-blur-sm"
           >
-            <Image
-              src={current}
-              alt={title}
-              fill
-              sizes="90vw"
-              className="object-contain"
-            />
-          </div>
-        </div>
-      )}
+            {/* Top Bar: Counter + Close (X) */}
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="pointer-events-none fixed inset-x-0 top-0 z-20 flex items-center justify-between px-4 pt-[max(1rem,env(safe-area-inset-top))]"
+            >
+              {safeImages.length > 1 ? (
+                <span className="rounded-full bg-white/15 px-3 py-1 text-xs font-bold text-white backdrop-blur-xs">
+                  {activeIdx + 1} / {safeImages.length}
+                </span>
+              ) : (
+                <span />
+              )}
+
+              <button
+                type="button"
+                onClick={() => setLightboxOpen(false)}
+                aria-label="Close preview"
+                className="pointer-events-auto flex h-10 w-10 items-center justify-center rounded-full bg-white text-plum shadow-lg transition-transform active:scale-95 hover:bg-page"
+              >
+                <X className="h-5 w-5 stroke-[2.4]" />
+              </button>
+            </div>
+
+            {safeImages.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    prevImage();
+                  }}
+                  aria-label="Previous image"
+                  className="fixed left-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-plum shadow-lg transition-transform active:scale-95 hover:bg-white sm:left-6"
+                >
+                  <ChevronLeft className="h-5 w-5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    nextImage();
+                  }}
+                  aria-label="Next image"
+                  className="fixed right-3 top-1/2 z-20 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-plum shadow-lg transition-transform active:scale-95 hover:bg-white sm:right-6"
+                >
+                  <ChevronRight className="h-5 w-5" />
+                </button>
+              </>
+            )}
+
+            <div
+              onClick={(e) => e.stopPropagation()}
+              onTouchStart={handleTouchStart}
+              onTouchEnd={handleTouchEnd}
+              className="relative z-10 aspect-[4/5] max-h-[82vh] w-full max-w-lg touch-pan-y overflow-hidden rounded-2xl bg-surface shadow-2xl"
+            >
+              <Image
+                src={current}
+                alt={title}
+                fill
+                sizes="92vw"
+                className="select-none object-contain"
+              />
+            </div>
+
+            {safeImages.length > 1 && (
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="relative z-20 mt-4 flex items-center gap-2"
+              >
+                {safeImages.map((_, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => setActiveIdx(i)}
+                    aria-label={`View image ${i + 1}`}
+                    className={`h-2 rounded-full transition-all ${
+                      i === activeIdx ? 'w-6 bg-white' : 'w-2 bg-white/45'
+                    }`}
+                  />
+                ))}
+              </div>
+            )}
+          </div>,
+          document.body
+        )}
     </>
   );
 }

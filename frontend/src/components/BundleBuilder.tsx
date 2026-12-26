@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -27,6 +27,23 @@ export function BundleBuilder({
   const [hydrated, setHydrated] = useState(false);
   const [adding, setAdding] = useState(false);
   const [addedDone, setAddedDone] = useState(false);
+  const [inlineCtaVisible, setInlineCtaVisible] = useState(false);
+  const inlineCtaRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const el = inlineCtaRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setInlineCtaVisible(entry.isIntersecting);
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [hydrated, selectedIds.length]);
 
   // Restore saved bundle selection from localStorage (so navigating away keeps user's bundle)
   useEffect(() => {
@@ -313,6 +330,7 @@ export function BundleBuilder({
 
           {/* CTA Button */}
           <button
+            ref={inlineCtaRef}
             type="button"
             disabled={selectedProducts.length === 0 || adding}
             onClick={handleAddBundle}
@@ -367,9 +385,16 @@ export function BundleBuilder({
         </div>
       </aside>
 
-      {/* Mobile Floating Glassy Pill Bundle Bar */}
+      {/* Mobile Floating Glassy Pill Bundle Bar (auto-hides when inline CTA is visible) */}
       {hydrated && selectedProducts.length > 0 && (
-        <div className="fixed inset-x-3 bottom-[4.85rem] z-30 mx-auto flex max-w-md items-center justify-between gap-2.5 rounded-full border border-white/75 bg-white/80 py-1.5 pr-1.5 pl-2.5 shadow-[0_12px_36px_rgba(82,10,56,0.18)] ring-1 ring-plum/5 backdrop-blur-xl lg:hidden">
+        <div
+          aria-hidden={inlineCtaVisible}
+          className={`fixed inset-x-3 bottom-[5.4rem] z-40 mx-auto flex max-w-md items-center justify-between gap-2.5 rounded-full border border-white/75 bg-white/92 py-1.5 pr-1.5 pl-2.5 shadow-[0_12px_36px_rgba(82,10,56,0.2)] ring-1 ring-plum/5 backdrop-blur-xl transition-all duration-300 lg:hidden ${
+            inlineCtaVisible
+              ? 'pointer-events-none translate-y-6 opacity-0'
+              : 'translate-y-0 opacity-100'
+          }`}
+        >
           <div className="flex min-w-0 items-center gap-2.5">
             {/* Overlapping Mini Stacked Thumbnails */}
             <div className="flex shrink-0 -space-x-2.5">

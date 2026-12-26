@@ -52,43 +52,43 @@ export function ProductDetailActions({ product }: { product: ProductCardItem }) 
     <>
       <div
         ref={inlineRef}
-        className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3"
+        className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3"
       >
         {/* Quantity Selector */}
-        <div className="flex items-center justify-between sm:justify-start">
+        <div className="flex items-center justify-start gap-2.5">
           <span className="text-xs font-bold text-ink-muted sm:hidden">
-            Quantity
+            Qty
           </span>
-          <div className="inline-flex h-10 items-center rounded-xl border border-border-soft bg-surface px-1 shadow-2xs sm:h-11">
+          <div className="inline-flex h-8 items-center rounded-xl border border-border-soft bg-surface px-0.5 shadow-2xs sm:h-11 sm:px-1">
             <button
               type="button"
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
               aria-label="Decrease quantity"
-              className="flex h-8 w-8 items-center justify-center rounded-lg text-plum transition-colors hover:bg-surface-muted disabled:opacity-40"
+              className="flex h-6 w-6 items-center justify-center rounded-lg text-plum transition-colors hover:bg-surface-muted disabled:opacity-40 sm:h-8 sm:w-8"
               disabled={quantity <= 1}
             >
-              <Minus className="h-3.5 w-3.5" />
+              <Minus className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
             </button>
-            <span className="min-w-[28px] text-center text-sm font-bold text-plum">
+            <span className="min-w-[22px] text-center text-xs font-extrabold text-plum sm:min-w-[28px] sm:text-sm">
               {quantity}
             </span>
             <button
               type="button"
               onClick={() => setQuantity((q) => Math.min(20, q + 1))}
               aria-label="Increase quantity"
-              className="flex h-8 w-8 items-center justify-center rounded-lg text-plum transition-colors hover:bg-surface-muted"
+              className="flex h-6 w-6 items-center justify-center rounded-lg text-plum transition-colors hover:bg-surface-muted sm:h-8 sm:w-8"
             >
-              <Plus className="h-3.5 w-3.5" />
+              <Plus className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
             </button>
           </div>
         </div>
 
         {/* Add to Cart + Buy Now */}
-        <div className="grid flex-1 grid-cols-2 gap-2.5 sm:gap-3">
+        <div className="grid flex-1 grid-cols-2 gap-2 sm:gap-3">
           <button
             type="button"
             onClick={handleAddToCart}
-            className="inline-flex h-11 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-plum/30 bg-surface px-3 text-sm font-bold text-plum transition-colors hover:bg-surface-muted sm:px-4"
+            className="inline-flex h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-plum/30 bg-surface px-3 text-xs font-bold text-plum transition-colors hover:bg-surface-muted sm:h-11 sm:px-4 sm:text-sm"
           >
             {added ? (
               <>
@@ -106,7 +106,7 @@ export function ProductDetailActions({ product }: { product: ProductCardItem }) 
           <button
             type="button"
             onClick={handleBuyNow}
-            className="inline-flex h-11 items-center justify-center whitespace-nowrap rounded-xl bg-brand-red px-4 text-sm font-bold text-white shadow-xs transition-colors hover:bg-brand-red-hover sm:px-5"
+            className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-xl bg-brand-red px-4 text-xs font-bold text-white shadow-xs transition-colors hover:bg-brand-red-hover sm:h-11 sm:px-5 sm:text-sm"
           >
             Buy now
           </button>
@@ -118,7 +118,7 @@ export function ProductDetailActions({ product }: { product: ProductCardItem }) 
         <div
           suppressHydrationWarning
           aria-hidden={!showStickyBar}
-          className={`fixed inset-x-3 bottom-[4.75rem] z-40 mx-auto max-w-md rounded-2xl border border-white/65 bg-white/90 px-3.5 py-2 shadow-[0_10px_30px_rgba(82,10,56,0.16)] ring-1 ring-plum/5 backdrop-blur-xl transition-all duration-300 lg:hidden ${
+          className={`fixed inset-x-3 bottom-[5.4rem] z-50 mx-auto max-w-md rounded-2xl border border-white/65 bg-white/95 px-3.5 py-2 shadow-[0_10px_30px_rgba(82,10,56,0.18)] ring-1 ring-plum/5 backdrop-blur-xl transition-all duration-300 lg:hidden ${
             showStickyBar
               ? 'translate-y-0 opacity-100'
               : 'pointer-events-none translate-y-6 opacity-0'

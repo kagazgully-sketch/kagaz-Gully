@@ -177,3 +177,46 @@
   border-radius: 1rem;
   padding: 1rem;
 }
+
+/* Lock background scroll globally (both desktop window & mobile inner frame) whenever any modal/popup/drawer is open */
+html:has([data-scroll-lock="true"]),
+body:has([data-scroll-lock="true"]),
+body:has([data-scroll-lock="true"]) #kg-mobile-scroll {
+  overflow: hidden !important;
+  overscroll-behavior: none !important;
+}
+
+@keyframes aiRingSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes aiDotBlink {
+  0%,
+  80%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.75);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.animate-ai-ring {
+  animation: aiRingSpin 2.6s linear infinite;
+}
+
+.animate-ai-dot-1 {
+  animation: aiDotBlink 1.15s ease-in-out infinite 0s;
+}
+
+.animate-ai-dot-2 {
+  animation: aiDotBlink 1.15s ease-in-out infinite 0.18s;
+}
+
+.animate-ai-dot-3 {
+  animation: aiDotBlink 1.15s ease-in-out infinite 0.36s;
+}

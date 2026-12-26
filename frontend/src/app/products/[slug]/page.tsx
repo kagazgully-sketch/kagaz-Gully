@@ -288,7 +288,7 @@ export default async function ProductDetailPage({
       />
 
       {/* Semantic SEO Breadcrumb */}
-      <nav aria-label="Breadcrumb" className="mb-3 sm:mb-4">
+      <nav aria-label="Breadcrumb" className="mb-2 sm:mb-4">
         <ol className="flex flex-wrap items-center gap-2 text-xs font-medium text-ink-muted sm:text-sm">
           <li>
             <Link href="/" className="transition-colors hover:text-brand-red">
@@ -315,32 +315,32 @@ export default async function ProductDetailPage({
         </ol>
       </nav>
 
-      <div className="grid gap-3 sm:gap-5 lg:grid-cols-12 lg:items-start lg:gap-10">
+      <div className="grid gap-2.5 sm:gap-5 lg:grid-cols-12 lg:items-start lg:gap-10">
         {/* Left: Sticky Gallery */}
         <div className="min-w-0 lg:sticky lg:top-24 lg:col-span-6 lg:self-start">
           <ProductGallery title={product.title} images={gallery} />
         </div>
 
         {/* Right: Product Info & Actions */}
-        <div className="min-w-0 space-y-4 rounded-3xl border border-border-soft bg-surface p-4 shadow-2xs sm:p-6 lg:col-span-6 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
+        <div className="min-w-0 space-y-2.5 rounded-3xl border border-border-soft bg-surface p-3.5 shadow-2xs sm:space-y-4 sm:p-6 lg:col-span-6 lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none">
           {/* Category Pill, Share & Wishlist */}
-          <div className="flex items-center justify-between gap-3">
-            <span className="inline-flex items-center rounded-full bg-[#FBE0DF] px-3 py-1 text-xs font-bold text-[#9C2B27]">
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center rounded-full bg-[#FBE0DF] px-2.5 py-0.5 text-[11px] font-bold text-[#9C2B27] sm:px-3 sm:py-1 sm:text-xs">
               {pillLabel}
             </span>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2">
               <ProductShareButton title={product.title} />
               <ProductWishlistButton product={productCardItem} />
             </div>
           </div>
 
           {/* Product Title */}
-          <h1 className="font-display text-3xl font-extrabold tracking-tight text-plum sm:text-4xl">
+          <h1 className="font-display text-[1.55rem] font-extrabold leading-tight tracking-tight text-plum sm:text-4xl">
             {product.title}
           </h1>
 
           {/* Rating, Age Group, Format */}
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-semibold text-ink-muted sm:text-sm">
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-semibold text-ink-muted sm:gap-x-3 sm:text-sm">
             <a
               href="#reviews"
               className="inline-flex items-center gap-1 text-plum transition-colors hover:text-brand-red"
@@ -385,33 +385,33 @@ export default async function ProductDetailPage({
           )}
 
           {/* Price */}
-          <div className="flex flex-wrap items-baseline gap-3 pt-1">
+          <div className="flex flex-wrap items-baseline gap-2.5 pt-0.5 sm:gap-3 sm:pt-1">
             <PriceText
               amount={product.price}
-              className="font-display text-3xl font-extrabold text-plum sm:text-4xl"
+              className="font-display text-[1.65rem] font-extrabold leading-none text-plum sm:text-4xl"
             />
             {hasDiscount && (
               <>
                 <PriceText
                   amount={product.mrp}
-                  className="text-base font-semibold text-ink-muted line-through sm:text-lg"
+                  className="text-sm font-semibold text-ink-muted line-through sm:text-lg"
                 />
                 <SavingsPill
                   mrp={product.mrp}
                   price={product.price}
-                  className="rounded-full bg-[#8B1A1A] px-2.5 py-0.5 text-xs font-bold text-white"
+                  className="rounded-full bg-[#8B1A1A] px-2.5 py-0.5 text-[11px] font-bold text-white sm:text-xs"
                 />
               </>
             )}
           </div>
 
           {/* Quantity + Add to Cart + Buy Now */}
-          <div className="pt-1">
+          <div className="pt-0.5 sm:pt-1">
             <ProductDetailActions product={productCardItem} />
           </div>
 
           {/* Create a Bundle With */}
-          <div className="pt-2">
+          <div className="pt-0.5 sm:pt-2">
             <ProductBundleBox
               items={bundleItems}
               viewAllHref={categoryHref}

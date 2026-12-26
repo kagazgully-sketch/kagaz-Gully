@@ -1,12 +1,27 @@
 import { cookies, headers } from 'next/headers';
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { AppShell } from '@/components/AppShell';
 import { getSiteSettings } from '@/lib/serverApi';
 import './globals.css';
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(max-width: 767px)', color: '#c3100c' },
+    { media: '(min-width: 768px)', color: '#efe7e4' },
+  ],
+};
+
 export const metadata: Metadata = {
   title: 'Kagaz Gully | Activity Packs & Kids News Desk',
   description: 'Playful activity packs, kids news desk, and curated bundles by Kagaz Gully.',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'black-translucent',
+    title: 'Kagaz Gully',
+  },
 };
 
 async function fetchNavbarSettings() {
@@ -46,7 +61,7 @@ export default async function RootLayout({
   const markupInr = Number(process.env.NEXT_PUBLIC_USD_MARKUP_INR) || 100;
 
   return (
-    <html lang="en">
+    <html lang="en" className="bg-[#c3100c] md:bg-page">
       <head>
         <link
           rel="preload"
@@ -63,7 +78,7 @@ export default async function RootLayout({
           crossOrigin="anonymous"
         />
       </head>
-      <body className="min-h-screen bg-page text-ink font-sans antialiased">
+      <body className="min-h-screen bg-[#c3100c] text-ink font-sans antialiased md:bg-page">
         <AppShell
           navbarProps={navbarProps}
           initialCountry={initialCountry}

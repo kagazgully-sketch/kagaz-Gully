@@ -20,11 +20,16 @@ const HELP_LINKS = [
 
 export function Footer() {
   function scrollToTop() {
+    const mobileScrollEl = document.getElementById('kg-mobile-scroll');
+    if (mobileScrollEl && mobileScrollEl.scrollHeight > mobileScrollEl.clientHeight) {
+      mobileScrollEl.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   return (
-    <footer className="relative mt-10 bg-[#c3100c] text-white">
+    <footer className="relative z-0 mt-10 bg-[#c3100c] text-white">
       {/* Smooth wave top edge */}
       <div
         aria-hidden="true"
@@ -51,7 +56,7 @@ export function Footer() {
         </svg>
       </div>
 
-      <div className="mx-auto max-w-7xl px-4 pt-6 pb-6 sm:px-6 sm:pt-8 sm:pb-8 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 pt-6 pb-24 sm:px-6 sm:pt-8 sm:pb-24 md:pb-8 lg:px-8">
         <div className="grid grid-cols-2 gap-x-6 gap-y-7 lg:grid-cols-12 lg:items-start lg:gap-10">
           {/* Brand Column */}
           <div className="col-span-2 space-y-3 lg:col-span-4 lg:space-y-4">

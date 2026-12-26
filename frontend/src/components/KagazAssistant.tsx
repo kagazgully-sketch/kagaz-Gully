@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Loader2, Send, X } from 'lucide-react';
+import { Send, X } from 'lucide-react';
 
 interface AssistantProduct {
   id: string;
@@ -44,6 +44,7 @@ export function KagazAssistant() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const isProductPage = pathname.startsWith('/products/');
+  const isBundlePage = pathname.startsWith('/bundles');
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -123,8 +124,8 @@ export function KagazAssistant() {
   return (
     <div
       suppressHydrationWarning
-      className={`fixed right-3 bottom-[5.15rem] z-40 sm:right-5 sm:bottom-5 lg:right-6 lg:bottom-6 ${
-        isProductPage ? 'hidden sm:block' : ''
+      className={`fixed right-3 z-40 sm:right-5 sm:bottom-5 lg:right-6 lg:bottom-6 ${
+        isProductPage || isBundlePage ? 'bottom-[9.4rem]' : 'bottom-[5.15rem]'
       }`}
     >
       {/* Compact Glassy Chat Popup */}
@@ -132,7 +133,7 @@ export function KagazAssistant() {
         <div
           role="dialog"
           aria-label="Kagaz Helper Assistant"
-          className="animate-page-enter mb-3 flex w-[calc(100vw-1.5rem)] max-w-[330px] flex-col overflow-hidden rounded-3xl border border-white/75 bg-white/95 shadow-[0_18px_44px_rgba(82,10,56,0.22)] ring-1 ring-plum/5 backdrop-blur-xl sm:w-[340px]"
+          className="animate-page-enter flex w-[calc(100vw-1.5rem)] max-w-[330px] flex-col overflow-hidden rounded-3xl border border-white/75 bg-white/95 shadow-[0_18px_44px_rgba(82,10,56,0.22)] ring-1 ring-plum/5 backdrop-blur-xl sm:w-[340px]"
         >
           {/* Header */}
           <div className="flex items-center justify-between bg-plum px-3.5 py-2.5 text-white">
@@ -241,9 +242,21 @@ export function KagazAssistant() {
             ))}
 
             {loading && (
-              <div className="inline-flex items-center gap-1.5 rounded-2xl border border-border-soft bg-white px-3 py-1.5 text-xs font-semibold text-ink-muted">
-                <Loader2 className="h-3.5 w-3.5 animate-spin text-brand-red" />
-                <span>Checking store...</span>
+              <div className="flex items-center gap-2">
+                <div className="relative h-7 w-7 shrink-0 overflow-hidden rounded-full border border-white bg-plum shadow-2xs ring-2 ring-sky-400/50">
+                  <Image
+                    src={AVATAR_SRC}
+                    alt="Kagaz Helper typing"
+                    fill
+                    sizes="28px"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="inline-flex items-center gap-1 rounded-2xl rounded-bl-sm border border-border-soft bg-white px-3 py-2 shadow-2xs">
+                  <span className="animate-ai-dot-1 h-1.5 w-1.5 rounded-full bg-[#0ea5e9]" />
+                  <span className="animate-ai-dot-2 h-1.5 w-1.5 rounded-full bg-[#10b981]" />
+                  <span className="animate-ai-dot-3 h-1.5 w-1.5 rounded-full bg-[#0ea5e9]" />
+                </div>
               </div>
             )}
 
@@ -291,25 +304,34 @@ export function KagazAssistant() {
         </div>
       )}
 
-      {/* Floating Avatar Toggle Button */}
-      <button
-        type="button"
-        onClick={() => setOpen((o) => !o)}
-        aria-label={open ? 'Close Kagaz Helper' : 'Open Kagaz Helper'}
-        className="group relative ml-auto flex h-13 w-13 items-center justify-center overflow-hidden rounded-full border-2 border-white bg-plum shadow-[0_8px_24px_rgba(82,10,56,0.3)] transition-transform duration-200 hover:scale-105 active:scale-95 sm:h-14 sm:w-14"
-      >
-        {open ? (
-          <X className="h-6 w-6 text-white" />
-        ) : (
-          <Image
-            src={AVATAR_SRC}
-            alt="Chat with Kagaz Helper"
-            fill
-            sizes="56px"
-            className="object-cover"
+      {/* Floating Avatar Toggle Button (hidden when open; mascot moves to top header) */}
+      {!open && (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label="Open Kagaz Helper"
+          className="group relative ml-auto flex h-[54px] w-[54px] items-center justify-center rounded-full p-[2px] shadow-[0_6px_18px_rgba(14,165,233,0.28),0_3px_10px_rgba(16,185,129,0.22)] transition-transform duration-200 hover:scale-105 active:scale-95 sm:h-[58px] sm:w-[58px]"
+        >
+          {/* Rotating Blue & Green Animated Ring */}
+          <span
+            aria-hidden="true"
+            className="animate-ai-ring pointer-events-none absolute inset-0 rounded-full"
+            style={{
+              background:
+                'conic-gradient(from 0deg, #0ea5e9, #10b981, #38bdf8, #22c55e, #0ea5e9)',
+            }}
           />
-        )}
-      </button>
+          <span className="relative h-full w-full overflow-hidden rounded-full bg-plum">
+            <Image
+              src={AVATAR_SRC}
+              alt="Chat with Kagaz Helper"
+              fill
+              sizes="56px"
+              className="object-cover"
+            />
+          </span>
+        </button>
+      )}
     </div>
   );
 }

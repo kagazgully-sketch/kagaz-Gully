@@ -156,20 +156,21 @@ export function CartDrawer() {
   const combinedSavings = totalSavings + couponDiscount;
 
   return (
-    <div className="fixed inset-0 z-[90] flex justify-end">
+    <div className="fixed inset-0 z-[90] flex justify-end p-[6px] sm:p-2 md:p-0">
       {/* Backdrop */}
       <div
+        data-scroll-lock="true"
         aria-hidden="true"
         onClick={closeDrawer}
-        className="fixed inset-0 bg-plum/40 backdrop-blur-xs transition-opacity"
+        className="fixed inset-0 touch-none overscroll-none bg-[#c3100c]/35 backdrop-blur-xs transition-opacity md:bg-plum/40"
       />
 
-      {/* Drawer Panel */}
+      {/* Drawer Panel (framed inside the rounded mobile red shell) */}
       <aside
         role="dialog"
         aria-modal="true"
         aria-label="Your cart"
-        className="relative z-10 flex h-full w-full max-w-[440px] flex-col overflow-hidden rounded-none bg-surface shadow-2xl sm:rounded-l-3xl"
+        className="relative z-10 flex h-full w-full max-w-[440px] flex-col overflow-hidden rounded-[26px] border border-white/70 bg-surface shadow-[0_14px_40px_rgba(61,6,41,0.3)] md:rounded-none md:rounded-l-3xl md:border-0 md:shadow-2xl"
       >
         {/* Header */}
         <div className="flex items-center justify-between border-b border-border-soft px-4 py-3">

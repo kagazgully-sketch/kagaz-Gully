@@ -263,11 +263,12 @@ export function ProductCard({ product }: { product: ProductCardItem }) {
       {/* Lightweight Quick View Modal */}
       {quickViewOpen && (
         <div
+          data-scroll-lock="true"
           role="dialog"
           aria-modal="true"
           aria-label={product.title}
           onClick={() => setQuickViewOpen(false)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-plum/45 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center touch-none overscroll-none bg-plum/45 p-4 backdrop-blur-xs"
         >
           <div
             onClick={(e) => e.stopPropagation()}

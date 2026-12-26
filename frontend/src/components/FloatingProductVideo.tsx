@@ -30,7 +30,7 @@ export function FloatingProductVideo({
     <div
       suppressHydrationWarning
       aria-label={`${title} video preview`}
-      className="fixed right-3 bottom-[9.25rem] z-30 w-24 overflow-hidden rounded-2xl border-2 border-white bg-black shadow-2xl sm:right-5 sm:bottom-[5.5rem] sm:w-36 lg:right-6 lg:bottom-[5.75rem] lg:w-40"
+      className="fixed right-3 bottom-[13.4rem] z-30 w-24 overflow-hidden rounded-2xl border-2 border-white bg-black shadow-2xl sm:right-5 sm:bottom-[5.5rem] sm:w-36 lg:right-6 lg:bottom-[5.75rem] lg:w-40"
     >
       <div className="relative aspect-[9/14] w-full">
         <video

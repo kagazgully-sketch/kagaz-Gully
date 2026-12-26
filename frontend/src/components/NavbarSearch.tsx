@@ -106,8 +106,8 @@ export function NavbarSearch({
       className={`relative flex items-center ${variant === 'bar' ? 'w-full' : ''}`}
     >
       {variant === 'bar' ? (
-        <div className="flex w-full items-center gap-1.5 rounded-full border border-border-soft bg-surface-muted/85 px-3 py-1.5">
-          <Search className="h-3.5 w-3.5 shrink-0 text-ink-muted" />
+        <div className="flex w-full items-center gap-1.5 rounded-full border border-white/60 bg-white/95 px-3 py-1.5 shadow-[0_2px_10px_rgba(61,6,41,0.12)]">
+          <Search className="h-3.5 w-3.5 shrink-0 text-plum/65" />
           <input
             ref={inputRef}
             type="search"

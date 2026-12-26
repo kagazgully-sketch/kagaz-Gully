@@ -288,10 +288,11 @@ export function CheckoutModal({
 
   return (
     <div
+      data-scroll-lock="true"
       role="dialog"
       aria-modal="true"
       aria-label="Secure Checkout"
-      className="fixed inset-0 z-[110] flex items-center justify-center bg-black/55 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-[110] flex items-center justify-center overscroll-none bg-black/55 p-4 backdrop-blur-xs"
     >
       <div className="relative w-full max-w-md overflow-hidden rounded-3xl border border-border-soft bg-surface p-5 shadow-2xl sm:p-6">
         <button
